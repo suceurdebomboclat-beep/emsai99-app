@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "EMS — Ems Studio's",
+  "short_name": "EMS",
+  "description": "Assistant IA ultra-rapide, multi-agents, sandbox code, hors-ligne et créatif par Ems Studio's (Enes Akbulut et Emir).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

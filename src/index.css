@@ -1,0 +1,521 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --ems-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* =====================================================================
+ * EMS Design System
+ * Default: Pure OLED Monochrome (Grok-inspired pitch black #000000 / white)
+ * Optional user palettes remain switchable in Commandes / Paramètres.
+ * ===================================================================== */
+:root,
+:root[data-accent="mono"] {
+  --ems-accent: #0a0a0a;
+  --ems-accent-hover: #27272a;
+  --ems-accent-2: #52525b;
+  --ems-accent-3: #71717a;
+  --ems-accent-soft: rgba(10, 10, 10, 0.06);
+  --ems-accent-soft-strong: rgba(10, 10, 10, 0.12);
+  --ems-accent-border: rgba(10, 10, 10, 0.22);
+  --ems-accent-text: #0a0a0a;
+  --ems-accent-ring: rgba(10, 10, 10, 0.14);
+  --ems-accent-shadow: rgba(0, 0, 0, 0);
+  --ems-glow-1: transparent;
+  --ems-glow-2: transparent;
+  --ems-glow-3: transparent;
+  --ems-on-accent: #ffffff;
+}
+
+.dark,
+.dark[data-accent="mono"] {
+  --ems-accent: #ffffff;
+  --ems-accent-hover: #e4e4e7;
+  --ems-accent-2: #d4d4d8;
+  --ems-accent-3: #a1a1aa;
+  --ems-accent-soft: rgba(255, 255, 255, 0.08);
+  --ems-accent-soft-strong: rgba(255, 255, 255, 0.14);
+  --ems-accent-border: rgba(255, 255, 255, 0.24);
+  --ems-accent-text: #f4f4f5;
+  --ems-accent-ring: rgba(255, 255, 255, 0.18);
+  --ems-accent-shadow: rgba(0, 0, 0, 0);
+  --ems-glow-1: transparent;
+  --ems-glow-2: transparent;
+  --ems-glow-3: transparent;
+  --ems-on-accent: #000000;
+}
+
+:root[data-accent="cobalt"] {
+  --ems-accent: #2563eb;
+  --ems-accent-hover: #1d4ed8;
+  --ems-accent-2: #06b6d4;
+  --ems-accent-3: #6366f1;
+  --ems-accent-soft: rgba(37, 99, 235, 0.1);
+  --ems-accent-soft-strong: rgba(37, 99, 235, 0.18);
+  --ems-accent-border: rgba(37, 99, 235, 0.36);
+  --ems-accent-text: #1d4ed8;
+  --ems-accent-ring: rgba(37, 99, 235, 0.24);
+  --ems-accent-shadow: rgba(37, 99, 235, 0.28);
+  --ems-glow-1: rgba(37, 99, 235, 0.08);
+  --ems-glow-2: rgba(6, 182, 212, 0.06);
+  --ems-glow-3: rgba(99, 102, 241, 0.05);
+  --ems-on-accent: #ffffff;
+}
+
+.dark[data-accent="cobalt"] {
+  --ems-accent: #3b82f6;
+  --ems-accent-hover: #60a5fa;
+  --ems-accent-2: #22d3ee;
+  --ems-accent-3: #818cf8;
+  --ems-accent-soft: rgba(59, 130, 246, 0.14);
+  --ems-accent-soft-strong: rgba(34, 211, 238, 0.22);
+  --ems-accent-border: rgba(56, 189, 248, 0.36);
+  --ems-accent-text: #7dd3fc;
+  --ems-accent-ring: rgba(56, 189, 248, 0.24);
+  --ems-accent-shadow: rgba(59, 130, 246, 0.3);
+  --ems-glow-1: rgba(59, 130, 246, 0.1);
+  --ems-glow-2: rgba(34, 211, 238, 0.08);
+  --ems-glow-3: rgba(99, 102, 241, 0.06);
+  --ems-on-accent: #ffffff;
+}
+
+:root[data-accent="solar"] {
+  --ems-accent: #ea580c;
+  --ems-accent-hover: #c2410c;
+  --ems-accent-2: #f59e0b;
+  --ems-accent-3: #fb7185;
+  --ems-accent-soft: rgba(234, 88, 12, 0.1);
+  --ems-accent-soft-strong: rgba(245, 158, 11, 0.2);
+  --ems-accent-border: rgba(234, 88, 12, 0.36);
+  --ems-accent-text: #c2410c;
+  --ems-accent-ring: rgba(234, 88, 12, 0.24);
+  --ems-accent-shadow: rgba(234, 88, 12, 0.32);
+  --ems-glow-1: rgba(234, 88, 12, 0.14);
+  --ems-glow-2: rgba(245, 158, 11, 0.12);
+  --ems-glow-3: rgba(251, 113, 133, 0.09);
+  --ems-on-accent: #ffffff;
+}
+
+.dark[data-accent="solar"] {
+  --ems-accent: #f97316;
+  --ems-accent-hover: #fb923c;
+  --ems-accent-2: #fbbf24;
+  --ems-accent-3: #fb7185;
+  --ems-accent-soft: rgba(249, 115, 22, 0.16);
+  --ems-accent-soft-strong: rgba(251, 191, 36, 0.24);
+  --ems-accent-border: rgba(251, 146, 60, 0.44);
+  --ems-accent-text: #fdba74;
+  --ems-accent-ring: rgba(251, 146, 60, 0.28);
+  --ems-accent-shadow: rgba(249, 115, 22, 0.4);
+  --ems-glow-1: rgba(249, 115, 22, 0.22);
+  --ems-glow-2: rgba(251, 191, 36, 0.16);
+  --ems-glow-3: rgba(251, 113, 133, 0.14);
+  --ems-on-accent: #09090b;
+}
+
+:root[data-accent="emerald"] {
+  --ems-accent: #059669;
+  --ems-accent-hover: #047857;
+  --ems-accent-2: #14b8a6;
+  --ems-accent-3: #0ea5e9;
+  --ems-accent-soft: rgba(5, 150, 105, 0.1);
+  --ems-accent-soft-strong: rgba(20, 184, 166, 0.18);
+  --ems-accent-border: rgba(5, 150, 105, 0.36);
+  --ems-accent-text: #047857;
+  --ems-accent-ring: rgba(5, 150, 105, 0.24);
+  --ems-accent-shadow: rgba(5, 150, 105, 0.32);
+  --ems-glow-1: rgba(16, 185, 129, 0.14);
+  --ems-glow-2: rgba(20, 184, 166, 0.11);
+  --ems-glow-3: rgba(14, 165, 233, 0.09);
+  --ems-on-accent: #ffffff;
+}
+
+.dark[data-accent="emerald"] {
+  --ems-accent: #10b981;
+  --ems-accent-hover: #34d399;
+  --ems-accent-2: #2dd4bf;
+  --ems-accent-3: #38bdf8;
+  --ems-accent-soft: rgba(16, 185, 129, 0.16);
+  --ems-accent-soft-strong: rgba(45, 212, 191, 0.24);
+  --ems-accent-border: rgba(52, 211, 153, 0.44);
+  --ems-accent-text: #6ee7b7;
+  --ems-accent-ring: rgba(52, 211, 153, 0.28);
+  --ems-accent-shadow: rgba(16, 185, 129, 0.4);
+  --ems-glow-1: rgba(16, 185, 129, 0.22);
+  --ems-glow-2: rgba(45, 212, 191, 0.16);
+  --ems-glow-3: rgba(56, 189, 248, 0.14);
+  --ems-on-accent: #030306;
+}
+
+:root[data-accent="crimson"] {
+  --ems-accent: #e11d48;
+  --ems-accent-hover: #be123c;
+  --ems-accent-2: #f97316;
+  --ems-accent-3: #fb7185;
+  --ems-accent-soft: rgba(225, 29, 72, 0.1);
+  --ems-accent-soft-strong: rgba(251, 113, 133, 0.2);
+  --ems-accent-border: rgba(225, 29, 72, 0.36);
+  --ems-accent-text: #be123c;
+  --ems-accent-ring: rgba(225, 29, 72, 0.24);
+  --ems-accent-shadow: rgba(225, 29, 72, 0.32);
+  --ems-glow-1: rgba(244, 63, 94, 0.14);
+  --ems-glow-2: rgba(249, 115, 22, 0.11);
+  --ems-glow-3: rgba(251, 113, 133, 0.09);
+  --ems-on-accent: #ffffff;
+}
+
+.dark[data-accent="crimson"] {
+  --ems-accent: #f43f5e;
+  --ems-accent-hover: #fb7185;
+  --ems-accent-2: #fb923c;
+  --ems-accent-3: #fda4af;
+  --ems-accent-soft: rgba(244, 63, 94, 0.16);
+  --ems-accent-soft-strong: rgba(251, 146, 60, 0.22);
+  --ems-accent-border: rgba(251, 113, 133, 0.44);
+  --ems-accent-text: #fda4af;
+  --ems-accent-ring: rgba(251, 113, 133, 0.28);
+  --ems-accent-shadow: rgba(244, 63, 94, 0.4);
+  --ems-glow-1: rgba(244, 63, 94, 0.22);
+  --ems-glow-2: rgba(249, 115, 22, 0.16);
+  --ems-glow-3: rgba(251, 113, 133, 0.14);
+  --ems-on-accent: #ffffff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow: hidden;
+    letter-spacing: -0.005em;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+
+  button,
+  a,
+  textarea,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background-color: var(--ems-accent-soft-strong);
+    color: var(--ems-accent-text);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary action button — stark solid pill (white on OLED black / black on white) */
+.ems-flow-bg,
+.ems-flow-btn {
+  background-color: var(--ems-accent);
+  background-image: none;
+  color: var(--ems-on-accent);
+}
+
+.ems-flow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 120ms ease, opacity 140ms ease, background-color 140ms ease;
+}
+
+.ems-flow-btn:hover:not(:disabled) {
+  background-color: var(--ems-accent-hover);
+}
+
+.ems-flow-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ems-flow-text {
+  color: #0a0a0a;
+}
+
+.dark .ems-flow-text {
+  color: #ffffff;
+}
+
+/* Optional subtle tint wash when user manually selects a non-mono palette */
+.ems-canvas-tint {
+  background: none;
+}
+
+:root[data-accent="cobalt"] .ems-canvas-tint,
+:root[data-accent="solar"] .ems-canvas-tint,
+:root[data-accent="emerald"] .ems-canvas-tint,
+:root[data-accent="crimson"] .ems-canvas-tint {
+  background: radial-gradient(60% 42% at 50% 0%, var(--ems-glow-1), transparent 72%);
+}
+
+/* Flat matte surfaces (Grok-inspired — zero flashy blur or drop shadows) */
+.ems-glass {
+  background-color: #f7f7f8;
+}
+
+.dark .ems-glass {
+  background-color: #0b0b0d;
+}
+
+.ems-glass-strong {
+  background-color: #ffffff;
+  box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.25);
+}
+
+.dark .ems-glass-strong {
+  background-color: #111113;
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Grok composer shell: flat rounded pill with crisp hairline border (no rotating rainbow beam) */
+.ems-deck-shell {
+  position: relative;
+  border-radius: 26px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: #f4f4f5;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dark .ems-deck-shell {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #141416;
+}
+
+.ems-deck-shell:focus-within {
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.dark .ems-deck-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ems-deck-shell[data-streaming="true"] {
+  border-color: rgba(0, 0, 0, 0.24);
+}
+
+.dark .ems-deck-shell[data-streaming="true"] {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.ems-composer-inner {
+  position: relative;
+  border-radius: 25px;
+  background-color: transparent;
+}
+
+/* Clean flat action cards */
+.ems-bento-card {
+  position: relative;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ems-bento-card:hover {
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.dark .ems-bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Sleek thin top streaming ribbon */
+@keyframes ribbon-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.ems-stream-ribbon {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ems-accent-3) 35%,
+    var(--ems-accent) 50%,
+    var(--ems-accent-3) 65%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: ribbon-flow 1.2s linear infinite;
+}
+
+.ems-accent-text {
+  color: var(--ems-accent-text);
+}
+
+.ems-accent-soft {
+  background-color: var(--ems-accent-soft);
+  color: var(--ems-accent-text);
+}
+
+.ems-accent-border {
+  border-color: var(--ems-accent-border);
+}
+
+.ems-accent-ring:focus-visible {
+  outline: 2px solid var(--ems-accent);
+  outline-offset: 2px;
+}
+
+.ems-card-hover:hover {
+  border-color: var(--ems-accent-border);
+  box-shadow: 0 8px 22px -14px var(--ems-accent-shadow);
+}
+
+.ems-marker::marker {
+  color: var(--ems-accent);
+}
+
+/* Offscreen thread virtualization for snappy 60fps scrolling */
+.msg-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100px;
+}
+
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+.scroll-slim::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.5);
+}
+
+@keyframes typing-bar {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scaleY(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.typing-bar {
+  background-image: linear-gradient(180deg, var(--ems-accent-2), var(--ems-accent));
+  animation: typing-bar 640ms ease-in-out infinite;
+  transform-origin: center;
+}
+
+.typing-bar:nth-child(2) {
+  animation-delay: 95ms;
+}
+
+.typing-bar:nth-child(3) {
+  animation-delay: 190ms;
+}
+
+.typing-bar:nth-child(4) {
+  animation-delay: 285ms;
+}
+
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.stream-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  border-radius: 2px;
+  background-image: linear-gradient(180deg, var(--ems-accent-2), var(--ems-accent));
+  animation: caret-blink 720ms steps(1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.voice-pulse {
+  animation: pulse-ring 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes quiz-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+.ems-shake {
+  animation: quiz-shake 260ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ems-flow-text,
+  .ems-orb-1,
+  .ems-orb-2,
+  .ems-orb-3,
+  .ems-deck-shell::before,
+  .ems-stream-ribbon,
+  .voice-pulse,
+  .ems-shake {
+    animation: none;
+  }
+  .typing-bar {
+    animation: none;
+    opacity: 0.8;
+    transform: none;
+  }
+  .stream-caret::after {
+    animation: none;
+  }
+}

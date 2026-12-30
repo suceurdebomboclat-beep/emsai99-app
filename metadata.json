@@ -1,0 +1,6 @@
+{
+  "name": "Fil",
+  "description": "Un espace de discussion IA rapide et fluide avec réponses en temps réel, historique de conversations, pièces jointes images et rendu Markdown soigné.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
